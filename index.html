@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Exercícios: Matemática Básica</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; line-height: 1.6; color: #2c3e50; max-width: 850px; margin: 0 auto; padding: 25px; background-color: #f0f2f5; }
+        .header { text-align: center; border-bottom: 3px solid #e67e22; margin-bottom: 30px; padding-bottom: 15px; }
+        .header h1 { color: #d35400; margin: 0; }
+        .exercicio { background: white; padding: 20px; margin-bottom: 20px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border-left: 6px solid #e67e22; animation: fadeIn 0.5s ease; }
+        .pergunta { font-weight: 600; font-size: 1.1em; margin-bottom: 12px; }
+        .espaco-resposta { border-bottom: 2px solid #eee; height: 40px; margin: 15px 0; width: 100%; }
+        .gabarito { display: none; background: #fef5e7; padding: 15px; margin-top: 15px; border-radius: 6px; border: 1px dashed #e67e22; color: #873600; }
+        .controles { text-align: center; margin: 30px 0; display: flex; justify-content: center; gap: 10px; }
+        
+        button { border: none; padding: 12px 25px; border-radius: 25px; cursor: pointer; font-size: 16px; transition: 0.3s; font-weight: bold; }
+        .btn-gerar { background: #d35400; color: white; }
+        .btn-gabarito { background: #7f8c8d; color: white; }
+        button:hover { opacity: 0.9; transform: translateY(-2px); }
+        
+        .tag { display: inline-block; background: #eee; padding: 2px 8px; border-radius: 4px; font-size: 0.8em; margin-bottom: 10px; color: #666; }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @media print { .controles, .gabarito { display: none !important; } }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>Gerador de Exercícios</h1>
+    <p>Matemática Básica - 1º Ano E.M.</p>
+</div>
+
+<div class="controles">
+    <button class="btn-gerar" onclick="gerarLista()">🔄 Gerar Novos Exercícios</button>
+    <button class="btn-gabarito" id="btnGabarito" onclick="toggleGabarito()">👁️ Mostrar Gabarito</button>
+</div>
+
+<div id="container-exercicios">
+    </div>
+
+<script>
+    const bancoDeQuestoes = [
+        { tag: "Porcentagem", p: "Um produto de R$ 120,00 teve um aumento de 10%. Qual o novo valor?", r: "Aumento = 0,10 * 120 = 12. Novo valor = R$ 132,00." },
+        { tag: "Equação 1º Grau", p: "Resolva: 5x - 10 = 2x + 8", r: "3x = 18 -> x = 6." },
+        { tag: "Regra de Três", p: "Se 3 cadernos custam R$ 45,00, quanto custarão 10 cadernos?", r: "45 / 3 = 15 por caderno. 15 * 10 = R$ 150,00." },
+        { tag: "Geometria", p: "Qual a área de um triângulo de base 10cm e altura 8cm?", r: "Área = (base * altura)/2 = (10 * 8)/2 = 40cm²." },
+        { tag: "Potenciação", p: "Calcule o valor de (2³ + 5²) / 3", r: "8 + 25 = 33. 33 / 3 = 11." },
+        { tag: "Frações", p: "Quanto é 2/5 de 200?", r: "(200 / 5) * 2 = 40 * 2 = 80." },
+        { tag: "Equação 1º Grau", p: "A soma de um número com seu dobro é 45. Que número é esse?", r: "x + 2x = 45 -> 3x = 45 -> x = 15." },
+        { tag: "Porcentagem", p: "Em uma sala de 40 alunos, 30% são meninos. Quantas são as meninas?", r: "Meninos = 0,3 * 40 = 12. Meninas = 40 - 12 = 28." }
+    ];
+
+    function gerarLista() {
+        const container = document.getElementById('container-exercicios');
+        container.innerHTML = ""; // Limpa a lista atual
+        
+        // Embaralha e pega as primeiras 5 questões
+        const sorteados = [...bancoDeQuestoes].sort(() => 0.5 - Math.random()).slice(0, 5);
+        
+        sorteados.forEach((q, index) => {
+            const html = `
+                <div class="exercicio">
+                    <span class="tag">${q.tag}</span>
+                    <div class="pergunta">${index + 1}. ${q.p}</div>
+                    <div class="espaco-resposta"></div>
+                    <div class="gabarito"><b>Resolução:</b> ${q.r}</div>
+                </div>
+            `;
+            container.innerHTML += html;
+        });
+        
+        // Reseta o botão de gabarito
+        const gabs = document.querySelectorAll('.gabarito');
+        gabs.forEach(g => g.style.display = 'none');
+        document.getElementById('btnGabarito').innerText = '👁️ Mostrar Gabarito';
+    }
+
+    function toggleGabarito() {
+        const gabs = document.querySelectorAll('.gabarito');
+        const btn = document.getElementById('btnGabarito');
+        const estaoVisiveis = gabs[0] && gabs[0].style.display === 'block';
+
+        gabs.forEach(g => g.style.display = estaoVisiveis ? 'none' : 'block');
+        btn.innerText = estaoVisiveis ? '👁️ Mostrar Gabarito' : '🙈 Esconder Gabarito';
+    }
+
+    // Gera a primeira lista ao carregar a página
+    window.onload = gerarLista;
+</script>
+
+</body>
+</html>
